@@ -127,10 +127,12 @@ svg {
 .nav a {
   opacity: .85;
   text-decoration: none;
+  transition: opacity .2s ease;
 }
 
 .nav a:hover {
   opacity: 1;
+  color: #5da2ff
 }
 
 .header-location {
@@ -346,13 +348,17 @@ h2 {
 }
 
 .gallery {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
   gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #3b86f2 #18273f;
 }
 
-.photos .gallery {
-  grid-template-columns: repeat(4, 1fr);
+.gallery .shot {
+  flex: 0 0 calc((100% - 42px) / 4);
+  scroll-snap-align: start;
 }
 
 .shot {
@@ -370,6 +376,38 @@ h2 {
 
 .photos .gallery .shot {
   aspect-ratio: 4 / 5;
+}
+
+.gallery-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.gallery-controls button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #3b86f2;
+  border-radius: 50%;
+  background: transparent;
+  color: #eaf1fb;
+  font: inherit;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.gallery-controls button:hover:not(:disabled) {
+  background: #1556b8;
+}
+
+.gallery-controls button:disabled {
+  opacity: .4;
+  cursor: default;
 }
 
 /* Final CTA */
@@ -444,8 +482,8 @@ footer {
     grid-template-columns: 1fr;
   }
 
-  .photos .gallery {
-    grid-template-columns: 1fr 1fr;
+  .gallery .shot {
+    flex-basis: 40%;
   }
 
   section {
@@ -455,6 +493,10 @@ footer {
 }
 
 @media (max-width: 560px) {
+  .gallery .shot {
+    flex-basis: 78%;
+  }
+
   .mess {
     width: 30px;
     height: 30px;
@@ -553,7 +595,7 @@ footer {
     scroll-behavior: auto;
   }
 
-  .btn {
+  .btn, .nav a, .gallery-controls button {
     transition: none;
   }
 }

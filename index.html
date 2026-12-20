@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="style.css">
+    <script src="gallery.js" defer></script>
   </head>
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -184,19 +185,26 @@
         <div class="wrap">
           <h2>Фото наших робіт</h2>
           <p class="sub">Так ми працюємо: акуратно, швидко й без зайвих затримок.</p>
-          <div class="gallery">
+          <div class="gallery" id="work-gallery" role="region" tabindex="0" aria-label="Фотографії наших робіт">
             <div class="shot">
-              <img loading="lazy" src="/images/photo1.jpg" alt="Вантажники завантажують меблі в автомобіль">
+              <img loading="lazy" src="/images/photo1.jpg" alt="Холодильні вітрини після перенесення в торгове приміщення">
             </div>
             <div class="shot">
-              <img loading="lazy" src="/images/photo2.jpg" alt="Вантажники переносять меблі сходами">
+              <img loading="lazy" src="/images/photo2.jpg" alt="Віконні рами та будівельні суміші після розвантаження">
             </div>
             <div class="shot">
-              <img loading="lazy" src="/images/photo3.jpg" alt="Вантажники розвантажують побутову техніку">
+              <img loading="lazy" src="/images/photo3.jpg" alt="Офісні стелажі та принтер після перенесення">
             </div>
             <div class="shot">
-              <img loading="lazy" src="/images/photo4.jpg" alt="Вантажники піднімають холодильник на поверх">
+              <img loading="lazy" src="/images/photo4.jpg" alt="Вантаж у захисному пакуванні в транспортному контейнері">
             </div>
+            <div class="shot">
+              <img loading="lazy" src="/images/photo5.jpg" alt="Коробки, сумки та валізи біля будівлі під час переїзду">
+            </div>
+          </div>
+          <div class="gallery-controls">
+            <button type="button" class="gallery-prev" aria-label="Попереднє фото" aria-controls="work-gallery">‹</button>
+            <button type="button" class="gallery-next" aria-label="Наступне фото" aria-controls="work-gallery">›</button>
           </div>
         </div>
       </section>
