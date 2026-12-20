@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://freight-services-sigma.vercel.app/sitemap.xml
